@@ -5,19 +5,17 @@ import time
 SIZES = (10_000, 100_000, 1_000_000, 10_000_000, 100_000_000)
 # кількість запусків для середнього часу
 RUNS = 3
-# "найменше можливе" значення, яким замінюємо знайдений максимум
+# найменше можливе значення, яким замінюємо знайдений максимум
 LOWEST = -10**9
 
 
 # власна генерація n чисел від -10 000 до 10 000
-# (беремо з готового списку, щоб не створювати нові об'єкти і економити пам'ять)
 def generate(n):
     pool = list(range(-10_000, 10_001))
     return random.choices(pool, k=n)
 
 
-# QuickSort на місці: півота - середній елемент, елементи міняємо місцями
-# так, щоб менші були ліворуч від півоти, а більші праворуч
+# QuickSort
 def quick_sort(a, left=0, right=None):
     if right is None:
         right = len(a) - 1
@@ -105,8 +103,7 @@ if __name__ == "__main__":
         # дані генеруємо один раз і запускаємо на них усі три способи
         data = generate(n)
         row = [average_seconds(m, data) for m in (by_sorting, by_top6, by_six_maximums)]
-
-        # усі способи мають дати однакову відповідь
+        
         answers = {result for result, _ in row}
         answer = answers.pop() if len(answers) == 1 else "РІЗНІ ВІДПОВІДІ"
         print(f"{n:>12,} | {row[0][1]:^34} | {row[1][1]:^34} | {row[2][1]:^34} | {answer}", flush=True)
